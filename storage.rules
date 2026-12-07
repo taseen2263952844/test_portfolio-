@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Firebase Storage Security Rules for Portfolio Media Manager
+// Replace 'your-admin-email@gmail.com' with your exact authorized Google account email.
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper: Verify authenticated Google user matches the configured admin email
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'your-admin-email@gmail.com';
+    }
+
+    // Portfolio media folder: public read for published assets, strict admin-only write
+    match /portfolio-media/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource != null
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|avif|gif|svg\\+xml)');
+      allow delete: if isAdmin();
+    }
+
+    // Deny all other paths by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

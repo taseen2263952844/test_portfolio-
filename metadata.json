@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Portfolio Studio",
+  "description": "Modern personal portfolio website with a local-first admin dashboard, visual page builder, and Firebase Auth & Storage integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
